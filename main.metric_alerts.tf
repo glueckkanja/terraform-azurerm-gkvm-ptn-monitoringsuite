@@ -17,11 +17,12 @@ resource "azurerm_monitor_metric_alert" "this" {
     for_each = each.value.alert_criterias != null ? each.value.alert_criterias : []
 
     content {
-      metric_namespace = each.value.metric_namespace
-      metric_name      = try(criteria.value.metric_name, null)
-      aggregation      = try(criteria.value.aggregation, null)
-      operator         = try(criteria.value.operator, null)
-      threshold        = try(criteria.value.threshold, null)
+      metric_namespace       = each.value.metric_namespace
+      metric_name            = try(criteria.value.metric_name, null)
+      aggregation            = try(criteria.value.aggregation, null)
+      operator               = try(criteria.value.operator, null)
+      threshold              = try(criteria.value.threshold, null)
+      skip_metric_validation = try(each.value.skip_metric_validation, false)
 
       dynamic "dimension" {
         for_each = try(criteria.value.dimensions, null) != null ? criteria.value.dimensions : []
