@@ -1,7 +1,5 @@
-# A metric that has never been reported cannot be validated: Azure answers
-# 400 "Couldn't find a metric named ..." and names skipMetricValidation as the
-# remedy. An alert on an application's own metric is created before the
-# application has ever run, so the rule has to be creatable without it.
+# An alert on an application's own metric is created before the application has ever run, so the
+# rule has to be creatable while Azure still answers 400 for that metric name.
 mock_provider "azurerm" {}
 mock_provider "standesamt" {}
 mock_provider "modtm" {}
