@@ -148,6 +148,9 @@ variable "custom_metric_alerts" {
     target_resource_type     = optional(string)
     target_resource_location = optional(string)
     enabled                  = optional(bool, true)
+    # Azure refuses an alert on a metric it has never seen with a 400 and names skipMetricValidation
+    # as the remedy. True creates the rule anyway - for a metric an application emits once it runs.
+    skip_metric_validation = optional(bool, false)
 
     alert_criterias = list(object({
       metric_name = string
