@@ -131,6 +131,18 @@ run "default_log_alert_identity_ids_injected" {
 run "system_assigned_identity_unchanged" {
   command = plan
 
+  # azurerm validates a role assignment's principal_id as a UUID, and the mock otherwise invents a
+  # short string for it. Only the computed fields are pinned; the configured type stays untouched.
+  override_resource {
+    target = azurerm_monitor_scheduled_query_rules_alert_v2.this
+    values = {
+      identity = {
+        principal_id = "00000000-0000-0000-0000-00000000beef"
+        tenant_id    = "00000000-0000-0000-0000-00000000cafe"
+      }
+    }
+  }
+
   variables {
     naming_configuration = run.setup.naming_configuration
 
